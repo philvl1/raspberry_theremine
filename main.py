@@ -1,6 +1,6 @@
 #!/bin/env python
 
-from capteurs.capteur_ultrason import CapteurUltrason
+from modules.capteur_ultrason import CapteurUltrason
 from theremine import Theremine
 
 def main():

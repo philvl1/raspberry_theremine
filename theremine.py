@@ -1,16 +1,24 @@
 import time
-from capteurs.capteur_ultrason import CapteurUltrason
+from modules import convertisseur_frequence
+from modules.capteur_ultrason import CapteurUltrason
+
+from modules.convertisseur_frequence import ConvertisseurFrequence
 
 
 class Theremine:
     """ """
 
-    def __init__(self, capteur_ultrason: CapteurUltrason, delai_boucle: float = 0.05):
+    def __init__(self, capteur_ultrason: CapteurUltrason, convertisseur = ConvertisseurFrequence(), delai_boucle: float = 0.05):
         """ """
 
         self.capteur_ultrason = capteur_ultrason
+        self.convertisseur = convertisseur
+
         self.delai_boucle = delai_boucle
         self.running = False
+        
+
+        # test
 
     def executer_cycle(self) -> None:
         """ """
@@ -18,7 +26,8 @@ class Theremine:
         distance = self.capteur_ultrason.lire_distance_main()
 
         if distance is not None:
-            print(f"Main détecté à {distance} cm")
+            frequence = self.convertisseur.distance_vers_frequence(distance)
+            print(f"Main détecté à {distance:5.1f} cm, Fréquence = {frequence:6.1f} Hz")
         else:
             print(f"Aucune main dans la zone de détection")
 
