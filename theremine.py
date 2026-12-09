@@ -1,6 +1,7 @@
 import time
 from modules import convertisseur_frequence
 from modules.capteur_ultrason import CapteurUltrason
+from modules.speaker_plus import SpeakerPlus
 
 from modules.convertisseur_frequence import ConvertisseurFrequence
 
@@ -8,11 +9,12 @@ from modules.convertisseur_frequence import ConvertisseurFrequence
 class Theremine:
     """ """
 
-    def __init__(self, capteur_ultrason: CapteurUltrason, convertisseur = ConvertisseurFrequence(), delai_boucle: float = 0.05):
+    def __init__(self, capteur_ultrason: CapteurUltrason, speaker: SpeakerPlus, convertisseur: ConvertisseurFrequence, delai_boucle: float = 0.05):
         """ """
 
         self.capteur_ultrason = capteur_ultrason
         self.convertisseur = convertisseur
+        self.speaker = speaker
 
         self.delai_boucle = delai_boucle
         self.running = False
@@ -27,9 +29,11 @@ class Theremine:
 
         if distance is not None:
             frequence = self.convertisseur.distance_vers_frequence(distance)
+            self.speaker.jouer_frequence(frequence)
             print(f"Main détecté à {distance:5.1f} cm, Fréquence = {frequence:6.1f} Hz")
         else:
-            print(f"Aucune main dans la zone de détection")
+            self.speaker.couper_son()
+            print(f"Pas de main détecté -> Son Coupé")
 
     def demarrer(self) -> None:
         """ """
@@ -54,4 +58,5 @@ class Theremine:
         """ """
 
         self.running = False
+        self.speaker.nettoyer()
         print("Thérémine arrêté")
