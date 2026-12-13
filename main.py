@@ -1,6 +1,5 @@
 #!/bin/env python
 
-from modules import capteur_ultrason
 from modules.capteur_ultrason import CapteurUltrason
 from modules.capteur_rotary import CapteurRotary
 from modules.convertisseur_frequence import ConvertisseurFrequence

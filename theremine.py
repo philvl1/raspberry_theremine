@@ -1,11 +1,9 @@
 import time
-from modules import convertisseur_frequence
 from modules.capteur_ultrason import CapteurUltrason
 from modules.capteur_rotary import CapteurRotary
 from modules.speaker_plus import SpeakerPlus
-
 from modules.convertisseur_frequence import ConvertisseurFrequence
-
+from modules.ecran_oled import afficher,device
 
 class Theremine:
     """ """
@@ -33,9 +31,11 @@ class Theremine:
         if distance is not None:
             frequence = self.convertisseur.distance_vers_frequence(distance)
             self.speaker.jouer_frequence(frequence, volume=volume)
+            afficher(frequence, volume)
             print(f"Main détecté à {distance:5.1f} cm, Fréquence : {frequence:6.1f} Hz, Volume : {volume:3d}%")
         else:
             self.speaker.couper_son()
+            afficher(0, volume)
             print(f"Pas de main détecté -> Son Coupé")
 
     def demarrer(self) -> None:
@@ -62,4 +62,5 @@ class Theremine:
 
         self.running = False
         self.speaker.nettoyer()
+        device.clear()   #efface l'écran OLED
         print("Thérémine arrêté")
